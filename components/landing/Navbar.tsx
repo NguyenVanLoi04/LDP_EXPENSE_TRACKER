@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { motion, useScroll } from "framer-motion";
 import { Wallet } from "lucide-react";
+import Link from "next/link";
 
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -49,9 +50,12 @@ export const Navbar = () => {
         </nav>
 
         <div className="flex items-center gap-4">
-          <Button variant="ghost" className="hidden sm:inline-flex">
-            Log in
-          </Button>
+          <Link href="/login">
+            <Button variant="ghost" className="hidden sm:inline-flex">
+              Log in
+            </Button>
+          </Link>
+
           <Button className="bg-linear-to-r from-emerald-600 to-lime-500 hover:from-emerald-700 hover:to-lime-600 shadow-md">
             Download App
           </Button>
