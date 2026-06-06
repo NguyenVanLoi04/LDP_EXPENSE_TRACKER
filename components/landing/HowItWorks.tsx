@@ -1,29 +1,29 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ListPlus, LineChart, TrendingUp } from "lucide-react";
+import { PenTool, Waves, Sprout } from "lucide-react";
 
 const steps = [
   {
     title: "Add your expenses",
     description:
       "Scan receipts, connect your bank, or add transactions manually in seconds.",
-    icon: <ListPlus className="w-10 h-10" />,
-    color: "bg-emerald-600 text-white",
+    icon: <PenTool className="w-10 h-10" />,
+    color: "from-emerald-500 to-teal-400",
   },
   {
     title: "Analyze spending",
     description:
       "See exactly where your money goes with intuitive categorization and graphs.",
-    icon: <LineChart className="w-10 h-10" />,
-    color: "bg-lime-500 text-white",
+    icon: <Waves className="w-10 h-10" />,
+    color: "from-teal-400 to-cyan-400",
   },
   {
     title: "Improve your financial habits",
     description:
       "Set goals and get personalized advice to save more for the things that matter.",
-    icon: <TrendingUp className="w-10 h-10" />,
-    color: "bg-teal-600 text-white",
+    icon: <Sprout className="w-10 h-10" />,
+    color: "from-lime-400 to-emerald-400",
   },
 ];
 
@@ -73,11 +73,18 @@ export const HowItWorks = () => {
               {/* Icon / Center */}
               <div className="relative z-10 mx-auto md:mx-12">
                 <motion.div
-                  className={`w-20 h-20 rounded-2xl ${step.color} shadow-lg flex items-center justify-center`}
-                  initial={{ rotate: -45, scale: 0.5 }}
-                  whileInView={{ rotate: 0, scale: 1 }}
+                  className={`w-20 h-20 bg-linear-to-br ${step.color} shadow-lg shadow-emerald-200/50 flex items-center justify-center text-white`}
+                  initial={{ opacity: 0, scale: 0.5 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  animate={{
+                    borderRadius: [
+                      "40% 60% 70% 30% / 40% 50% 60% 50%",
+                      "60% 40% 30% 70% / 50% 60% 40% 50%",
+                      "40% 60% 70% 30% / 40% 50% 60% 50%",
+                    ],
+                  }}
                   viewport={{ once: true }}
-                  transition={{ type: "spring", stiffness: 200, delay: 0.2 }}
+                  transition={{ duration: 8 + index, repeat: Infinity, ease: "easeInOut" }}
                 >
                   {step.icon}
                 </motion.div>

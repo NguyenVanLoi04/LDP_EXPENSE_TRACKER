@@ -2,29 +2,32 @@
 
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { PieChart, Zap, Target } from "lucide-react";
+import { Droplet, Sparkles, Leaf } from "lucide-react";
 
 const features = [
   {
-    title: "Expense Tracking",
+    title: "Fluid Expense Tracking",
     description:
-      "Automatically categorize and track every cent with ease. Connect accounts or add manually.",
-    icon: <Zap className="w-8 h-8" />,
-    color: "bg-emerald-50 text-emerald-600",
+      "Automatically flow through your expenses. Connect accounts or add manually with absolute ease.",
+    icon: <Droplet className="w-8 h-8" />,
+    color: "from-emerald-400 to-teal-300",
+    shadow: "shadow-emerald-200",
   },
   {
-    title: "Smart Analytics",
+    title: "Clear Analytics",
     description:
-      "Get beautiful, deep insights into your spending habits and find ways to save more.",
-    icon: <PieChart className="w-8 h-8" />,
-    color: "bg-lime-50 text-lime-600",
+      "Get crystal clear, deep insights into your spending habits and watch your savings pool grow.",
+    icon: <Sparkles className="w-8 h-8" />,
+    color: "from-teal-400 to-cyan-300",
+    shadow: "shadow-teal-200",
   },
   {
-    title: "Budget Planning",
+    title: "Organic Budget Growth",
     description:
-      "Set smart budgets for different categories and get notified before you overspend.",
-    icon: <Target className="w-8 h-8" />,
-    color: "bg-teal-50 text-teal-600",
+      "Set smart budgets that naturally adapt to your lifestyle, helping your wealth flourish.",
+    icon: <Leaf className="w-8 h-8" />,
+    color: "from-lime-400 to-emerald-300",
+    shadow: "shadow-lime-200",
   },
 ];
 
@@ -66,11 +69,19 @@ export const Features = () => {
             >
               <Card className="h-full border-zinc-100 hover:shadow-xl transition-all duration-300">
                 <CardHeader>
-                  <div
-                    className={`w-16 h-16 rounded-2xl ${feature.color} flex items-center justify-center mb-4`}
+                  <motion.div
+                    className={`w-16 h-16 bg-linear-to-br ${feature.color} text-white shadow-lg ${feature.shadow} flex items-center justify-center mb-6`}
+                    animate={{
+                      borderRadius: [
+                        "40% 60% 70% 30% / 40% 50% 60% 50%",
+                        "60% 40% 30% 70% / 50% 60% 40% 50%",
+                        "40% 60% 70% 30% / 40% 50% 60% 50%",
+                      ],
+                    }}
+                    transition={{ duration: 6 + index, repeat: Infinity, ease: "easeInOut" }}
                   >
                     {feature.icon}
-                  </div>
+                  </motion.div>
                   <CardTitle className="text-xl font-bold">
                     {feature.title}
                   </CardTitle>
