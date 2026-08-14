@@ -3,59 +3,66 @@
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, TrendingUp, Sparkles } from "lucide-react";
 
 export const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center pt-32 pb-20 overflow-hidden bg-zinc-50">
-      {/* Background Blobs */}
+    <section className="relative min-h-screen flex items-center pt-32 pb-20 overflow-hidden bg-background">
+      {/* Premium Dark Background Effects */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-background to-background"></div>
+      
       <motion.div
-        className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 w-[600px] h-[600px] bg-emerald-200/40 blur-3xl"
+        className="absolute top-0 right-0 -translate-y-1/4 translate-x-1/4 w-[800px] h-[800px] bg-primary/20 blur-[120px] rounded-full"
         animate={{
-          borderRadius: ["40% 60% 70% 30% / 40% 50% 60% 50%", "60% 40% 30% 70% / 50% 60% 40% 50%", "40% 60% 70% 30% / 40% 50% 60% 50%"],
-          rotate: [0, 90, 0],
+          scale: [1, 1.1, 1],
+          opacity: [0.3, 0.5, 0.3],
         }}
-        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.div
-        className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/4 w-[600px] h-[600px] bg-lime-200/40 blur-3xl"
+        className="absolute bottom-0 left-0 translate-y-1/4 -translate-x-1/4 w-[600px] h-[600px] bg-teal-500/10 blur-[100px] rounded-full"
         animate={{
-          borderRadius: ["60% 40% 30% 70% / 50% 60% 40% 50%", "40% 60% 70% 30% / 40% 50% 60% 50%", "60% 40% 30% 70% / 50% 60% 40% 50%"],
-          rotate: [0, -90, 0],
+          scale: [1, 1.2, 1],
+          opacity: [0.2, 0.4, 0.2],
         }}
-        transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut", delay: 1 }}
       />
 
-      <div className="container mx-auto px-6 relative">
-        <div className="flex flex-col lg:flex-row items-center gap-12">
+      <div className="container mx-auto px-6 relative z-10">
+        <div className="flex flex-col lg:flex-row items-center gap-16">
           {/* Text Content */}
           <div className="flex-1 text-center lg:text-left">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
             >
-              <h1 className="text-5xl lg:text-7xl font-extrabold tracking-tight text-zinc-900 mb-6">
-                Take Control of <br />
-                <span className="bg-clip-text text-transparent bg-linear-to-r from-emerald-600 to-lime-500">
-                  Your Money
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-primary mb-8 text-sm font-medium">
+                <Sparkles className="w-4 h-4" />
+                <span>The Future of Personal Finance</span>
+              </div>
+              
+              <h1 className="text-5xl lg:text-7xl font-extrabold tracking-tighter text-foreground mb-6 leading-[1.1]">
+                Master Your <br />
+                <span className="text-transparent bg-clip-text bg-linear-to-r from-primary via-emerald-400 to-teal-400 text-glow">
+                  Financial Destiny
                 </span>
               </h1>
-              <p className="text-xl text-zinc-600 mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                Track your income and expenses effortlessly with powerful
-                insights. Build healthy financial habits with ExpenseFlow.
+              <p className="text-xl text-muted-foreground mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed font-light">
+                Track income, analyze expenses, and grow your wealth with AI-powered insights. Experience the absolute pinnacle of financial tracking.
               </p>
 
-              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-5">
                 <motion.div
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
                   <Button
                     size="lg"
-                    className="h-14 px-8 text-lg bg-linear-to-r from-emerald-600 to-lime-500 hover:opacity-90 shadow-lg shadow-emerald-200"
+                    className="h-14 px-8 text-lg rounded-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-[0_0_20px_rgba(var(--color-primary),0.3)] hover:shadow-[0_0_40px_rgba(var(--color-primary),0.5)] transition-all duration-300"
                   >
-                    Download App
+                    Start Free Trial
+                    <ArrowRight className="ml-2 w-5 h-5" />
                   </Button>
                 </motion.div>
                 <motion.div
@@ -65,9 +72,9 @@ export const Hero = () => {
                   <Button
                     size="lg"
                     variant="outline"
-                    className="h-14 px-8 text-lg border-2"
+                    className="h-14 px-8 text-lg rounded-full border-white/10 hover:bg-white/5 backdrop-blur-md"
                   >
-                    Get it on iOS
+                    View Demo
                   </Button>
                 </motion.div>
               </div>
@@ -75,67 +82,87 @@ export const Hero = () => {
 
             {/* Stats / Trust */}
             <motion.div
-              className="mt-12 flex items-center justify-center lg:justify-start gap-8"
+              className="mt-16 flex items-center justify-center lg:justify-start gap-10"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.8 }}
+              transition={{ delay: 1, duration: 1 }}
             >
               <div>
-                <p className="text-2xl font-bold text-zinc-900">50k+</p>
-                <p className="text-sm text-zinc-500">Active Users</p>
+                <p className="text-3xl font-bold text-foreground">50k<span className="text-primary">+</span></p>
+                <p className="text-sm text-muted-foreground mt-1">Active Investors</p>
               </div>
-              <div className="w-px h-8 bg-zinc-200" />
+              <div className="w-px h-12 bg-white/10" />
               <div>
-                <p className="text-2xl font-bold text-zinc-900">4.9/5</p>
-                <p className="text-sm text-zinc-500">User Rating</p>
+                <p className="text-3xl font-bold text-foreground">4.9<span className="text-primary">/5</span></p>
+                <p className="text-sm text-muted-foreground mt-1">App Store Rating</p>
               </div>
             </motion.div>
           </div>
 
-          {/* Illustration */}
+          {/* Illustration with Glassmorphism */}
           <motion.div
-            className="flex-1 relative"
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            className="flex-1 relative w-full"
+            initial={{ opacity: 0, scale: 0.9, x: 20 }}
+            animate={{ opacity: 1, scale: 1, x: 0 }}
+            transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
           >
-            <div className="relative z-10 w-full aspect-square max-w-150 mx-auto">
-              <div className="absolute inset-0 bg-linear-to-br from-emerald-600 to-lime-500 rounded-3xl opacity-10 blur-2xl -rotate-6 scale-95" />
-              <Image
-                src="/images/hero_mobile.png"
-                alt="Expense Tracker App"
-                width={700}
-                height={700}
-                className="rounded-3xl shadow-2xl border border-white/50"
-                priority
-              />
+            <div className="relative z-10 w-full aspect-square max-w-[600px] mx-auto perspective-[1000px]">
+              <motion.div 
+                className="w-full h-full glass-card rounded-[2.5rem] p-4 relative"
+                animate={{ rotateY: [-2, 2, -2], rotateX: [2, -2, 2] }}
+                transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+                style={{ transformStyle: "preserve-3d" }}
+              >
+                <div className="absolute inset-0 bg-linear-to-br from-primary/20 to-transparent opacity-50 rounded-[2.5rem] blur-xl -z-10" />
+                <div className="w-full h-full rounded-[2rem] overflow-hidden border border-white/10 relative bg-black/40">
+                  <Image
+                    src="/images/hero_mobile.png"
+                    alt="Expense Tracker Dashboard"
+                    layout="fill"
+                    objectFit="cover"
+                    className="opacity-90 mix-blend-screen"
+                    priority
+                  />
+                  {/* Overlay gradient for better blending */}
+                  <div className="absolute inset-0 bg-linear-to-t from-background via-transparent to-transparent opacity-80" />
+                </div>
+              </motion.div>
             </div>
 
-            {/* Floating Elements (Decorative) */}
+            {/* Floating Glass Panels (Decorative) */}
             <motion.div
-              className="absolute -top-6 -right-6 p-4 bg-white rounded-2xl shadow-xl z-20 hidden md:block"
-              animate={{ y: [0, -10, 0] }}
-              transition={{ repeat: Infinity, duration: 3 }}
+              className="absolute top-10 -left-10 p-4 glass-card rounded-2xl z-20 hidden lg:block border border-white/10"
+              animate={{ y: [0, -15, 0] }}
+              transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
             >
-              <div className="w-12 h-12 bg-lime-100 rounded-lg flex items-center justify-center text-lime-600 mb-2">
-                <ArrowRight className="-rotate-45" />
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 bg-primary/20 rounded-xl flex items-center justify-center text-primary">
+                  <TrendingUp className="w-6 h-6" />
+                </div>
+                <div>
+                  <p className="text-xs font-medium text-muted-foreground">Portfolio Growth</p>
+                  <p className="text-xl font-bold text-foreground">+24.5%</p>
+                </div>
               </div>
-              <p className="text-xs font-semibold text-zinc-500">Income Up</p>
-              <p className="text-lg font-bold">12.5%</p>
             </motion.div>
 
             <motion.div
-              className="absolute -bottom-6 -left-6 p-4 bg-white rounded-2xl shadow-xl z-20 hidden md:block"
-              animate={{ y: [0, 10, 0] }}
-              transition={{ repeat: Infinity, duration: 4, delay: 0.5 }}
+              className="absolute bottom-20 -right-4 p-5 glass-card rounded-2xl z-20 hidden lg:block border border-white/10"
+              animate={{ y: [0, 15, 0] }}
+              transition={{ repeat: Infinity, duration: 5, delay: 1, ease: "easeInOut" }}
             >
-              <p className="text-xs font-semibold text-zinc-500 mb-2">
-                Monthly Budget
+              <p className="text-sm font-medium text-muted-foreground mb-3">
+                Monthly Savings Goal
               </p>
-              <div className="w-32 h-2 bg-zinc-100 rounded-full overflow-hidden">
-                <div className="w-2/3 h-full bg-emerald-600" />
+              <div className="w-40 h-2 bg-black/50 rounded-full overflow-hidden mb-2">
+                <motion.div 
+                  className="h-full bg-primary"
+                  initial={{ width: 0 }}
+                  animate={{ width: "75%" }}
+                  transition={{ delay: 1.5, duration: 1.5, ease: "easeOut" }}
+                />
               </div>
-              <p className="text-xs mt-2 text-right font-medium">65% used</p>
+              <p className="text-xs text-right font-bold text-primary">75% Achieved</p>
             </motion.div>
           </motion.div>
         </div>

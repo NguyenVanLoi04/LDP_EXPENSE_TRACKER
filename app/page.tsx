@@ -10,7 +10,7 @@ import FAQ from "@/components/landing/FAQ";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-zinc-50 font-sans selection:bg-emerald-100 selection:text-emerald-700">
+    <div className="min-h-screen bg-background font-sans selection:bg-primary/30 selection:text-primary-foreground">
       <Navbar />
       <main>
         <Hero />
